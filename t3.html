@@ -1,0 +1,95 @@
+<!-- Filename: community.html -->
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Small Community Hub</title>
+    <style>
+        :root{--accent:#1da1f2}
+        body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;margin:0;background:#f7f9fc;color:#111}
+        header{background:linear-gradient(90deg,#fff,var(--accent));padding:18px 20px;display:flex;align-items:center;justify-content:space-between}
+        h1{margin:0;font-size:18px}
+        .container{max-width:760px;margin:24px auto;padding:16px;background:#fff;border-radius:8px;box-shadow:0 6px 18px rgba(17,24,39,0.06)}
+        .buttons{display:flex;gap:8px;flex-wrap:wrap}
+        a.button{display:inline-block;padding:10px 14px;background:var(--accent);color:#fff;text-decoration:none;border-radius:6px}
+        a.ghost{background:#eef; color:var(--accent)}
+        section{margin-top:16px}
+        form{display:flex;gap:8px;flex-wrap:wrap}
+        input[type=text]{flex:1;padding:8px;border:1px solid #e3e7ee;border-radius:6px}
+        button{padding:8px 12px;border-radius:6px;border:0;background:#111;color:#fff}
+        ul{padding-left:18px}
+        .note{font-size:13px;color:#555}
+        footer{font-size:13px;color:#666;text-align:center;margin-top:12px}
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Lucifer's Den Entrry Point
+        <nav class="buttons">
+            <!-- Replace href values with your community links -->
+            <a class="button" id="tiktokBtn" href="https://www.tiktok.com/@the_vrc_lucifer" target="_blank" rel="noopener">TikTok</a>
+            <a class="button ghost" id="discordBtn" href="https://discord.gg/c4msPBEvmw" target="_blank" rel="noopener">Join Discord</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section>
+            <h2>About</h2>
+            <p class="note">Welcome to Lucifer's Den! we welcome you all with open arms to charlies hotel a place for fun relaxing and just chill vibes to be had. what are you waiting for come join in and have a great time! </p>
+        </section>
+
+        <section>
+            <h2> Links </h2>
+            <ul>
+                <li><a href="#" id="latestTiktok">Open latest TikTok (manual link)</a></li>
+                <li><a href="#" id="dmDiscord">Open Discord invite</a></li>
+            </ul>
+        </section>
+
+       <img src="C:\Users\bryen\Downloads\WEB LUCIFER.jpg" alt="Lucifer's Den" style="border-radius: 8px;margin-top: 16px;">
+    </main>
+
+    <script>
+        // Simple client-side announcements stored in localStorage
+        const form = document.getElementById('announceForm');
+        const input = document.getElementById('announceInput');
+        const list = document.getElementById('announceList');
+
+        function loadAnnouncements(){
+            const data = JSON.parse(localStorage.getItem('announcements')||'[]');
+            list.innerHTML = '';
+            data.slice().reverse().forEach(item=>{
+                const li = document.createElement('li');
+                li.textContent = item;
+                list.appendChild(li);
+            });
+        }
+
+        function addAnnouncement(text){
+            if(!text.trim()) return;
+            const data = JSON.parse(localStorage.getItem('announcements')||'[]');
+            data.push(text.trim());
+            localStorage.setItem('announcements', JSON.stringify(data.slice(-50))); // keep last 50
+            loadAnnouncements();
+            input.value = '';
+        }
+
+        document.getElementById('announceBtn').addEventListener('click', ()=> addAnnouncement(input.value));
+        input.addEventListener('keypress', e=> { if(e.key === 'Enter') addAnnouncement(input.value); });
+
+        // Quick link buttons mirror header links
+        document.getElementById('latestTiktok').addEventListener('click', e=>{
+            e.preventDefault();
+            window.open(document.getElementById('tiktokBtn').href, '_blank');
+        });
+        document.getElementById('dmDiscord').addEventListener('click', e=>{
+            e.preventDefault();
+            window.open(document.getElementById('discordBtn').href, '_blank');
+        });
+
+        // Init
+        loadAnnouncements();
+    </script>
+</body>
+</html>
